@@ -24,7 +24,7 @@
       "schedule": [
         "every weekend after 4am"
       ],
-      "allowedVersions": ">=3.9",
+      "allowedVersions": ">=3.10",
       "groupName": "all python dependencies",
       "labels": [
         "dependencies",
