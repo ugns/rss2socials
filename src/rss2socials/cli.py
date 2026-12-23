@@ -9,7 +9,7 @@ __all__ = ["cli_main"]
 logger = logging.getLogger("rss2socials.cli")
 
 
-def discover_platforms(return_names_only=False):
+def discover_platforms(return_names_only=False, openai_model=None):
     import importlib
     import pkgutil
 
@@ -26,8 +26,8 @@ def discover_platforms(return_names_only=False):
             names.append(platform_name)
             post_func = getattr(mod, "post", None)
             if callable(post_func):
-                dispatch[platform_name] = lambda link, pf=post_func, pn=platform_name: pf(
-                    generate_summary(pn.capitalize(), link, getattr(mod, "MAX_GRAPHEMES", 300)),
+                dispatch[platform_name] = lambda link, pf=post_func, pn=platform_name, om=openai_model: pf(
+                    generate_summary(pn.capitalize(), link, getattr(mod, "MAX_GRAPHEMES", 300), model=om),
                     link,
                     fetch_page_metadata
                 )
@@ -47,12 +47,13 @@ def cli_main(ctx) -> None:
     seen_file = ctx.seen_file
     post_age_limit_days = ctx.post_age_limit_days
     platforms = ctx.platforms
+    openai_model = getattr(ctx, "openai_model", None)
     if not feed_url:
         raise ValueError("FEED_URL must be provided via CLI or environment variable.")
     entries = fetch_rss_entries(feed_url)
     seen_links = load_seen_links(seen_file)
     now = datetime.now(timezone.utc)
-    platform_dispatch = discover_platforms(return_names_only=False)
+    platform_dispatch = discover_platforms(return_names_only=False, openai_model=openai_model)
     if isinstance(platform_dispatch, list):
         platform_dispatch = {k: v for k, v in platform_dispatch}
     for entry in entries:

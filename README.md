@@ -82,6 +82,7 @@ main([
 - `--platform`: One or more platforms to post to (default: bluesky; auto-discovers available platforms)
 - `--seen-file`: File to track posted links (default: `seen_rss_posts.txt`)
 - `--post-age-limit-days`: Only post entries newer than this many days (default: 7)
+- `--openai-model` (or `OPENAI_MODEL` env): OpenAI model used for summary generation (default: `gpt-6.1-terra`)
 - `--log-level`: Logging level (default: INFO)
 
 ## Dynamic Connector System
@@ -105,6 +106,7 @@ def post(summary, link, fetch_page_metadata):
 
 ## Environment Variables
 - `OPENAI_API_KEY`: Required for summary generation
+- `OPENAI_MODEL`: Optional OpenAI model for summary generation (default: `gpt-6.1-terra`)
 - `FEED_URL`, `SEEN_FILE`, `POST_AGE_LIMIT_DAYS`, `LOG_LEVEL`, `PLATFORM`: Optional, override CLI args
 - **Connector-specific variables:**
   - For Bluesky:
