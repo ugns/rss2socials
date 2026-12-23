@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.1.29 (2026-12-23)
+
+### Bug Fixes
+
+- **package**: Update dependency lxml_html_clean to v0.4.9
+  ([#227](https://github.com/ugns/rss2socials/pull/227),
+  [`1729aa3`](https://github.com/ugns/rss2socials/commit/1729aa39240e1ea7942382e63ce7111ac5175fad))
+
+
 ## v1.1.28 (2026-12-23)
 
 ### Bug Fixes
