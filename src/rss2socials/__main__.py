@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 import argparse
 from . import __version__
 from .cli import cli_main, discover_platforms
+from .common.openai_utils import resolve_openai_model
 import logging
 from dataclasses import dataclass
 
@@ -41,6 +42,8 @@ def create_parser():
     parser.add_argument('--platform', nargs='+', default=platform_default,
                         choices=available_platforms,
                         help=f"Platform(s) to post to (default: bluesky). Available: {', '.join(available_platforms)}")
+    parser.add_argument('--openai-model', default=resolve_openai_model(),
+                        help="OpenAI model for summary generation (or set OPENAI_MODEL env var)")
     return parser
 
 
@@ -51,6 +54,7 @@ class CliContext:
     post_age_limit_days: int
     platforms: list
     log_level: str
+    openai_model: str
 
 
 def main():
@@ -64,6 +68,7 @@ def main():
         post_age_limit_days=args.post_age_limit_days,
         platforms=args.platform,
         log_level=args.log_level,
+        openai_model=args.openai_model,
     )
     try:
         logging.info(f"Starting rss2socials version {__version__}")
