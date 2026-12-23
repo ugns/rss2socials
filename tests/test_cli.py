@@ -14,6 +14,7 @@ def fake_ctx():
         post_age_limit_days=7,
         platforms=['bluesky'],
         log_level='INFO',
+        openai_model='gpt-6.1-terra',
     )
 
 
@@ -85,6 +86,7 @@ def test_cli_main_posts_to_platforms(mock_discover, mock_save, mock_parse, mock_
     mock_discover.return_value = {'bluesky': fake_handler}
     cli_main(fake_ctx)
     fake_handler.assert_called_once_with('http://example.com/post')
+    mock_discover.assert_called_once_with(return_names_only=False, openai_model='gpt-6.1-terra')
 
 
 @patch('rss2socials.cli.logger')
@@ -163,3 +165,13 @@ def test_cli_main_raises_value_error_on_missing_feed_url():
     )
     with pytest.raises(ValueError, match="FEED_URL must be provided"):
         cli.cli_main(ctx)
+
+
+@patch('rss2socials.cli.generate_summary', return_value='summary')
+def test_discover_platforms_passes_openai_model(mock_summary):
+    with patch('rss2socials.connector.bluesky.post', return_value=True) as mock_post:
+        dispatch = discover_platforms(openai_model='gpt-6-luna')
+        dispatch['bluesky']('http://example.com/post')
+    mock_summary.assert_called_once()
+    assert mock_summary.call_args.kwargs['model'] == 'gpt-6-luna'
+    mock_post.assert_called_once()

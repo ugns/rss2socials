@@ -5,8 +5,12 @@ from typing import Optional
 import logging
 
 __all__ = [
-    "generate_summary"
+    "DEFAULT_OPENAI_MODEL",
+    "generate_summary",
+    "resolve_openai_model",
 ]
+
+DEFAULT_OPENAI_MODEL = "gpt-6.1-terra"
 
 POST_INSTRUCTIONS_TEMPLATE = """
 Generate a {platform} post for this article URL.
@@ -37,11 +41,27 @@ def validate_openai_env() -> None:
             f"Missing required OpenAI environment variables: {', '.join(missing)}")
 
 
+def resolve_openai_model(model: Optional[str] = None) -> str:
+    """
+    Resolve the OpenAI model to use for summary generation.
+
+    Preference order: explicit argument, OPENAI_MODEL environment variable,
+    then DEFAULT_OPENAI_MODEL.
+    """
+    if model and model.strip():
+        return model.strip()
+    env_model = os.getenv("OPENAI_MODEL")
+    if env_model and env_model.strip():
+        return env_model.strip()
+    return DEFAULT_OPENAI_MODEL
+
+
 def generate_summary(
     platform: str,
     link: str,
     max_graphemes: int = 300,
-    max_retries: int = 3
+    max_retries: int = 3,
+    model: Optional[str] = None
 ) -> Optional[str]:
     """
     Generate a summary for a blog post using OpenAI, ensuring it fits within a grapheme limit.
@@ -51,6 +71,7 @@ def generate_summary(
         link: The URL to summarize.
         max_graphemes: Maximum allowed graphemes in the summary.
         max_retries: Number of times to retry if the summary is too long.
+        model: OpenAI model name. Defaults to OPENAI_MODEL or gpt-6.1-terra.
 
     Returns:
         The generated summary string, or None if content is not suitable for posting.
@@ -61,10 +82,11 @@ def generate_summary(
     validate_openai_env()
     api_key = os.getenv("OPENAI_API_KEY")
     client = OpenAI(api_key=api_key)
+    resolved_model = resolve_openai_model(model)
     output: Optional[str] = None
     for attempt in range(1, max_retries + 1):
         response = client.responses.create(
-            model="gpt-5-mini",
+            model=resolved_model,
             instructions=POST_INSTRUCTIONS_TEMPLATE.format(
                 platform=platform, max_graphemes=max_graphemes),
             tools=[{"type": "web_search_preview"}],
