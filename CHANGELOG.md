@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.1.28 (2026-12-23)
+
+### Bug Fixes
+
+- **openai**: Replace shut down gpt-5-mini and make the model configurable
+  ([#224](https://github.com/ugns/rss2socials/pull/224),
+  [`fa5665a`](https://github.com/ugns/rss2socials/commit/fa5665ab04702937e07e418c9669e0c5f55938d8))
+
+
 ## v1.1.27 (2026-12-23)
 
 ### Bug Fixes
