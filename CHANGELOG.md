@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.1.30 (2026-12-24)
+
+### Bug Fixes
+
+- **package**: Update dependency atproto to v0.0.76
+  ([#228](https://github.com/ugns/rss2socials/pull/228),
+  [`4c568cf`](https://github.com/ugns/rss2socials/commit/4c568cfe06470ec716a53b3b8ffc14901d507ae8))
+
+
 ## v1.1.29 (2026-12-23)
 
 ### Bug Fixes
