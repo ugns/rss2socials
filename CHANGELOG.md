@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.1.31 (2026-12-26)
+
+### Bug Fixes
+
+- **package**: Update dependency python-dotenv to v1.2.5
+  ([#229](https://github.com/ugns/rss2socials/pull/229),
+  [`9f9d4ea`](https://github.com/ugns/rss2socials/commit/9f9d4eac0215c9eab6ff73294332b7190da60c43))
+
+
 ## v1.1.30 (2026-12-24)
 
 ### Bug Fixes
