@@ -28,7 +28,7 @@ dependencies = [
     "lxml>=6.2.0,<6.3.0",
     "lxml_html_clean==0.4.9",
     "openai==3.76.1",
-    "python-dotenv==1.2.4",
+    "python-dotenv==1.2.5",
     "requests==2.34.2",
     "trafilatura==2.4.0",
 ]
