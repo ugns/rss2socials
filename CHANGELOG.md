@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.1.32 (2026-12-31)
+
+### Bug Fixes
+
+- **package**: Update dependency openai to v3.77.0
+  ([#230](https://github.com/ugns/rss2socials/pull/230),
+  [`dd6b7d1`](https://github.com/ugns/rss2socials/commit/dd6b7d14604ff8c0a20ee25fb75dece093cfebac))
+
+
 ## v1.1.31 (2026-12-26)
 
 ### Bug Fixes
